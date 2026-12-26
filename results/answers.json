@@ -1,0 +1,146 @@
+[
+  {
+    "question": 1,
+    "query": "SELECT COUNT(*) AS delivered_orders FROM orders",
+    "answer": [
+      {
+        "delivered_orders": 316981
+      }
+    ]
+  },
+  {
+    "question": 2,
+    "query": "SELECT city, ROUND(SUM(net_gmv),2) AS net_gmv FROM post GROUP BY city ORDER BY net_gmv DESC",
+    "answer": [
+      {
+        "city": "Bengaluru",
+        "net_gmv": 32123771.74
+      },
+      {
+        "city": "Mumbai",
+        "net_gmv": 29164027.49
+      },
+      {
+        "city": "Gurugram",
+        "net_gmv": 17017372.66
+      },
+      {
+        "city": "Hyderabad",
+        "net_gmv": 16815852.52
+      }
+    ]
+  },
+  {
+    "question": 3,
+    "query": "SELECT 100.0*SUM(band='Night')/COUNT(*) AS night_share_pct FROM post",
+    "answer": [
+      {
+        "night_share_pct": 16.890390615106547
+      }
+    ]
+  },
+  {
+    "question": 4,
+    "query": "SELECT band, AVG(gmv) AS aov FROM post GROUP BY band",
+    "answer": [
+      {
+        "band": "Day",
+        "aov": 575.3007707278558
+      },
+      {
+        "band": "Night",
+        "aov": 475.07597246361996
+      }
+    ]
+  },
+  {
+    "question": 5,
+    "query": "SELECT band, 100.0*AVG(on_time) AS on_time_pct FROM post GROUP BY band",
+    "answer": [
+      {
+        "band": "Day",
+        "on_time_pct": 66.58401612378188
+      },
+      {
+        "band": "Night",
+        "on_time_pct": 80.31216985311659
+      }
+    ]
+  },
+  {
+    "question": 6,
+    "query": "SELECT band, (SUM(margin)-CASE WHEN band='Night' THEN (SELECT SUM(idle_cost) FROM store_nights) ELSE 0 END)/COUNT(*) AS margin_per_order FROM post GROUP BY band",
+    "answer": [
+      {
+        "band": "Day",
+        "margin_per_order": 97.17427785265578
+      },
+      {
+        "band": "Night",
+        "margin_per_order": -21.521774515216574
+      }
+    ]
+  },
+  {
+    "question": 7,
+    "query": "SELECT city,(SUM(margin)-(SELECT SUM(idle_cost) FROM store_nights s WHERE s.city=n.city))/COUNT(*) AS margin_per_order FROM night n GROUP BY city ORDER BY margin_per_order LIMIT 1",
+    "answer": [
+      {
+        "city": "Hyderabad",
+        "margin_per_order": -52.14308919185932
+      }
+    ]
+  },
+  {
+    "question": 8,
+    "query": "SELECT 100.0*AVG(n>=2) AS repeat_pct FROM (SELECT customer_id,COUNT(*) AS n FROM night GROUP BY customer_id)",
+    "answer": [
+      {
+        "repeat_pct": 85.71587867975022
+      }
+    ]
+  },
+  {
+    "question": 9,
+    "query": "SELECT band,100.0*SUM(refund)/SUM(gmv) AS refund_pct FROM post GROUP BY band",
+    "answer": [
+      {
+        "band": "Day",
+        "refund_pct": 1.8103980846462953
+      },
+      {
+        "band": "Night",
+        "refund_pct": 2.718752410706824
+      }
+    ]
+  },
+  {
+    "question": 10,
+    "query": "SELECT duplicate_rows FROM audit",
+    "answer": [
+      {
+        "duplicate_rows": 3702
+      }
+    ]
+  },
+  {
+    "question": 11,
+    "query": "SELECT raw_utc FROM audit",
+    "answer": [
+      {
+        "raw_utc": 102224
+      }
+    ]
+  },
+  {
+    "question": 12,
+    "query": "WITH rates AS (SELECT a.experiment_group,COUNT(n.order_id)*1.0/COUNT(DISTINCT a.customer_id) AS orders_per_user FROM assignment a LEFT JOIN night n ON a.customer_id=n.customer_id GROUP BY a.experiment_group) SELECT MAX(CASE WHEN experiment_group='free_delivery' THEN orders_per_user END) AS free_delivery,MAX(CASE WHEN experiment_group='control' THEN orders_per_user END) AS control,100.0*(MAX(CASE WHEN experiment_group='free_delivery' THEN orders_per_user END)/MAX(CASE WHEN experiment_group='control' THEN orders_per_user END)-1) AS lift_pct FROM rates",
+    "answer": [
+      {
+        "free_delivery": 0.74670584889563,
+        "control": 0.6501291742416994,
+        "lift_pct": 14.854997818945147
+      }
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "group_sizes": {
+    "free_delivery": 21098,
+    "control": 20902
+  },
+  "sample_ratio_p": 0.33887923920748797,
+  "city_balance_p": 0.4924894781041237,
+  "city_counts": {
+    "control": {
+      "Bengaluru": 7119,
+      "Gurugram": 3798,
+      "Hyderabad": 3731,
+      "Mumbai": 6254
+    },
+    "free_delivery": {
+      "Bengaluru": 7255,
+      "Gurugram": 3729,
+      "Hyderabad": 3727,
+      "Mumbai": 6387
+    }
+  },
+  "free_night_fee_zero_rate": 1.0,
+  "control_night_fee_zero_rate": 0.0
+}
